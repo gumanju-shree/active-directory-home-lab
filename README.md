@@ -31,6 +31,28 @@ I gave Finance access to the Sales share on purpose, confirmed a Finance user co
 ![File owner](images/file-owner.png)
 ![Access denied](images/access-denied.png)
 
+## Help desk tickets
+
+Practised in the lab with simulated users.
+
+### 1. Account locked
+Verified identity (simulated), unlocked the account and checked that no accounts were still locked.
+
+![Account locked](images/ticket1-account-locked.png)
+![Unlock and reset](images/ticket1-unlock-and-reset.png)
+
+### 2. Forgotten password
+Set a temporary password that had to be changed at next sign-in, then confirmed the user reached the desktop.
+
+![Must change password](images/ticket2-must-change-password.png)
+
+### 3. New hire in Finance
+Created the account, added it to `GG_Finance`, built the Finance share with [New-FinanceShare.ps1](scripts/New-FinanceShare.ps1) and mapped an F: drive by Group Policy. The new user could create a file, a Sales user was refused, and the new user got F: but not S:.
+
+![Finance access](images/ticket3-finance-access.png)
+![Sales refused](images/ticket3-sales-refused.png)
+![F drive](images/ticket3-f-drive.png)
+
 ## Problems and fixes
 
 | Problem | Cause | Fix |
@@ -41,11 +63,15 @@ I gave Finance access to the Sales share on purpose, confirmed a Finance user co
 | `Set-DnsClient` failed | Typed `-interfacalias` | Corrected to `-interfacealias` |
 | Pasted script ran upside down | Pasted many lines into PowerShell | Saved it in Notepad and ran the file |
 | Login column showed `{}` | Typed `SameAccountName` | Corrected to `SamAccountName` |
+| New user was disabled and in the wrong folder | Only part of the `New-ADUser` command ran | Removed the account and ran the full command |
+| "Account already exists" after a password error | A rejected password still leaves a disabled account | Set a valid password and enabled the account |
+| "No mapping between account names and security IDs" | Misspelled or placeholder group name | Used the correct name |
 
 ## Next
 
-- [ ] Finance and IT shares
-- [ ] Help desk tickets
+- [x] Finance share and F: drive
+- [ ] IT share
+- [ ] Departing employee and wrong DNS tickets
 - [ ] Account auditing
 - [ ] Windows LAPS
 - [ ] Microsoft 365, Entra ID and Intune
