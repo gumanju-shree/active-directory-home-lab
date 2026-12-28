@@ -53,6 +53,17 @@ Created the account, added it to `GG_Finance`, built the Finance share with [New
 ![Sales refused](images/ticket3-sales-refused.png)
 ![F drive](images/ticket3-f-drive.png)
 
+### 4. Departing employee
+Recorded the user's groups, disabled the account, removed it from `GG_Finance` and moved it to a Disabled Users OU.
+
+![Offboarded account](images/ticket4-offboarded.png)
+
+### 5. Wrong DNS server
+I broke DNS on PC01 on purpose. The server answered a ping by IP address but not by name, and `ipconfig /all` showed DNS set to `8.8.8.8`. I reset the adapter to take DNS from DHCP.
+
+![DNS wrong](images/ticket5-dns-wrong.png)
+![DNS fixed](images/ticket5-dns-fixed.png)
+
 ## Problems and fixes
 
 | Problem | Cause | Fix |
@@ -71,7 +82,7 @@ Created the account, added it to `GG_Finance`, built the Finance share with [New
 
 - [x] Finance share and F: drive
 - [ ] IT share
-- [ ] Departing employee and wrong DNS tickets
+- [x] Five help desk tickets
 - [ ] Account auditing
 - [ ] Windows LAPS
 - [ ] Microsoft 365, Entra ID and Intune
